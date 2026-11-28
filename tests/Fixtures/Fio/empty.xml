@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A period without movements: Fio sends the Info header only. -->
+<AccountStatement>
+  <Info>
+    <accountId>2111111111</accountId>
+    <bankId>2010</bankId>
+    <currency>CZK</currency>
+    <iban>CZ7920100000002111111111</iban>
+    <bic>FIOBCZPPXXX</bic>
+    <openingBalance>6597.22</openingBalance>
+    <closingBalance>6597.22</closingBalance>
+    <dateStart>2026-10-13+02:00</dateStart>
+    <dateEnd>2026-10-14+02:00</dateEnd>
+  </Info>
+  <TransactionList/>
+</AccountStatement>

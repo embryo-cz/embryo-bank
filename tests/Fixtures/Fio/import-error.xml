@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<responseImport xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.fio.cz/schema/responseImport.xsd">
+    <result>
+        <errorCode>1</errorCode>
+        <status>error</status>
+        <message>Dávka obsahuje chybné příkazy.</message>
+    </result>
+    <ordersDetails>
+        <detail id="1">
+            <messages>
+                <message status="ok" errorCode="0">OK</message>
+            </messages>
+        </detail>
+        <detail id="2">
+            <messages>
+                <message status="error" errorCode="1003">Neplatné číslo účtu příjemce.</message>
+            </messages>
+        </detail>
+    </ordersDetails>
+</responseImport>

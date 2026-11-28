@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<responseImport xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.fio.cz/schema/responseImport.xsd">
+    <result>
+        <errorCode>2</errorCode>
+        <idInstruction>113127</idInstruction>
+        <status>warning</status>
+        <sums>
+            <sum id="CZK">
+                <sumDebet>1500.00</sumDebet>
+            </sum>
+        </sums>
+    </result>
+    <ordersDetails>
+        <detail id="1">
+            <messages>
+                <message status="warning" errorCode="1015">Měna účtu příjemce se liší od měny platby.</message>
+            </messages>
+        </detail>
+    </ordersDetails>
+</responseImport>
