@@ -41,6 +41,15 @@ final readonly class Transaction
         public ?string $comment = null,
         public ?string $instructionId = null,
         public ?string $payerReference = null,
+        /**
+         * Every column exactly as the bank sent it, keyed by the bank's own
+         * column name ("ID pohybu", "Objem", …) in the bank's column order,
+         * including columns no property above maps. For the caller to keep
+         * as the raw record.
+         *
+         * @var array<string, ?string>
+         */
+        public array $columns = [],
     ) {}
 
     public function isIncoming(): bool

@@ -88,6 +88,19 @@ final class FioXmlParserTest extends TestCase
         $this->assertSame('Pilot P-42', $t->comment);
         $this->assertSame('31002345678', $t->instructionId);
         $this->assertSame('RF18539007547034', $t->payerReference);
+        $this->assertSame('0026014', $t->columns['VS']);
+        $this->assertSame('Bezhotovostní příjem', $t->columns['Typ']);
+    }
+
+    public function test_it_keeps_every_column_as_the_raw_record(): void
+    {
+        $first = $this->parse('periods.xml')->transactions[0];
+
+        $this->assertSame('Datum', array_key_first($first->columns), 'Columns come in the bank\'s column order.');
+        $this->assertSame('-15.00', $first->columns['Objem']);
+        $this->assertSame('1147608196', $first->columns['ID pohybu']);
+        $this->assertArrayHasKey('Uživatelská identifikace', $first->columns);
+        $this->assertNull($first->columns['Uživatelská identifikace'], 'A blank column is kept as null.');
     }
 
     public function test_it_recognizes_an_official_statement(): void

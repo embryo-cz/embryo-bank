@@ -107,11 +107,19 @@ final class FioXmlParser
     private function transaction(DOMElement $element, int $index): Transaction
     {
         $columns = [];
+        $names = [];
         foreach ($element->childNodes as $node) {
             if ($node instanceof DOMElement && preg_match('/^column_?(\d+)$/i', (string) $node->localName, $m) === 1) {
                 $value = trim($node->textContent);
                 $columns[(int) $m[1]] = $value !== '' ? $value : null;
+                $name = trim($node->getAttribute('name'));
+                $names[(int) $m[1]] = $name !== '' ? $name : 'column_'.$m[1];
             }
+        }
+        ksort($names);
+        $raw = [];
+        foreach ($names as $number => $name) {
+            $raw[$name] = $columns[$number];
         }
 
         $value = fn (string $name): ?string => $columns[self::COLUMNS[$name]] ?? null;
@@ -151,6 +159,7 @@ final class FioXmlParser
             comment: $value('comment'),
             instructionId: $value('instructionId'),
             payerReference: $value('payerReference'),
+            columns: $raw,
         );
     }
 

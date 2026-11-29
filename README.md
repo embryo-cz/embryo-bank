@@ -17,6 +17,13 @@ Navíc `QrPayment`: řetězec pro „QR Platbu“ podle standardu ČBA (SPD 1.0)
 
 Nová verze: změna a testy tady → tag (`v1.1.0` nová funkce, `v1.0.1` oprava, `v2.0.0` nekompatibilní změna) → v aplikaci `composer update embryo/bank`. Každá aplikace si sama určí, kdy novou verzi převezme.
 
+
+## Pohyby
+
+`FioClient::transactions(DateRange)` vrátí pohyby za období. Pohyb (`Transaction`) je unikátní podle `$id` (ID pohybu Fio), podle něj se deduplikuje. `Transaction::$columns` obsahuje všechny sloupce tak, jak je poslala banka, pod jejich názvy („ID pohybu“, „Objem“, „Typ“…), i ty, které knihovna nemapuje. Hodí se jako surový záznam.
+
+Fio dovolí jeden dotaz za 30 s na token (`Throttle`). Data starší 90 dní vydá jen po odemčení historie v bankovnictví (`HistoryLocked`, odemčení platí 10 minut).
+
 ## Příkazy k platbě
 
 `FioClient::submitPayments()` pošle příkazy jako jednu dávku ve Fio XML. Nic se nezaplatí, dokud dávku někdo nepotvrdí v bankovnictví.
